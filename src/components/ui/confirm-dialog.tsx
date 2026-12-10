@@ -46,10 +46,10 @@ export function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={loading}
-          className={`rounded-xl px-4 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 ${
+          className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 ${
             danger
-              ? "bg-[var(--danger)] hover:opacity-90"
-              : "bg-[var(--accent)] hover:bg-[var(--accent-hover)]"
+              ? "bg-[var(--danger)] text-white hover:opacity-90"
+              : "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:bg-[var(--btn-primary-hover)]"
           }`}
         >
           {loading ? "Aguarde..." : confirmLabel}

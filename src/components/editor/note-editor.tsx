@@ -152,9 +152,9 @@ export function NoteEditor({
           <button
             type="button"
             onClick={onCreateNote}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--btn-primary-text)] shadow-xs transition-colors hover:bg-[var(--btn-primary-hover)]"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-[var(--accent)]" />
             <span>Nova nota</span>
           </button>
         </div>
@@ -173,8 +173,8 @@ export function NoteEditor({
         );
       case "saved":
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-            <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--success)]">
+            <Check className="h-3 w-3" />
             <span>Salvo</span>
           </span>
         );

@@ -99,7 +99,7 @@ export function CreateSpaceCard() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--bg-app)]">
+    <div className="editorial-backdrop flex min-h-dvh flex-col">
       <header className="flex items-center justify-between px-6 py-5 sm:px-10">
         <BrandLogo />
         <button
@@ -187,7 +187,7 @@ export function CreateSpaceCard() {
 
                       <Link
                         href={`/s/${item.token}`}
-                        className="ml-1 inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                        className="ml-1 inline-flex items-center gap-1 rounded-lg bg-[var(--btn-primary-bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
                       >
                         <span>Abrir</span>
                         <ArrowRight className="h-3 w-3" />
@@ -250,9 +250,9 @@ export function CreateSpaceCard() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] px-4 py-3 text-sm font-semibold text-[var(--btn-primary-text)] shadow-xs transition-colors hover:bg-[var(--btn-primary-hover)] disabled:opacity-60"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 text-[var(--accent)]" />
                   <span>
                     {loading
                       ? "Gerando link privado..."
@@ -310,7 +310,7 @@ export function CreateSpaceCard() {
                 <button
                   type="button"
                   onClick={() => router.push(`/s/${createdToken}`)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-semibold text-[var(--btn-primary-text)] shadow-xs transition-colors hover:bg-[var(--btn-primary-hover)]"
                 >
                   <span>Abrir espaço</span>
                   <ArrowRight className="h-4 w-4" />

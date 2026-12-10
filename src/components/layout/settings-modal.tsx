@@ -131,7 +131,7 @@ export function SettingsModal({
               <button
                 type="submit"
                 disabled={savingName || !spaceName.trim() || spaceName.trim() === space.name}
-                className="rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+                className="rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2 text-xs font-semibold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)] disabled:opacity-50"
               >
                 {savedNameFeedback ? "Salvo" : savingName ? "Salvando..." : "Salvar"}
               </button>

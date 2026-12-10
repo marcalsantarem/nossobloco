@@ -415,7 +415,7 @@ export function Sidebar({
             ) : syncStatus === "offline" || syncStatus === "error" ? (
               <CloudOff className="h-3.5 w-3.5 shrink-0 text-[var(--danger)]" />
             ) : (
-              <Cloud className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+              <Cloud className="h-3.5 w-3.5 shrink-0 text-[var(--success)]" />
             )}
             <span className="truncate">{syncLabel}</span>
           </div>

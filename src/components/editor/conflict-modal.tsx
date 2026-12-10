@@ -121,9 +121,9 @@ export function ConflictModal({
             type="button"
             disabled={resolving}
             onClick={onSaveLocalAsCopy}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] px-3.5 py-2.5 text-xs font-semibold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)] disabled:opacity-50"
           >
-            <CopyPlus className="h-3.5 w-3.5" />
+            <CopyPlus className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Salvar minha como cópia</span>
           </button>
         </div>

@@ -97,9 +97,9 @@ export function NotesList({
           onClick={onCreateNote}
           disabled={creatingNote}
           title="Nova nota"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] px-3 py-2 text-xs font-semibold text-[var(--btn-primary-text)] shadow-2xs transition-colors hover:bg-[var(--btn-primary-hover)] disabled:opacity-60"
         >
-          <Plus className="h-3.5 w-3.5" />
+          <Plus className="h-3.5 w-3.5 text-[var(--accent)]" />
           <span>Nova</span>
         </button>
       </div>
@@ -168,10 +168,10 @@ export function NotesList({
                   <button
                     type="button"
                     onClick={() => onSelectNote(note.id)}
-                    className={`group relative w-full rounded-xl px-3.5 py-3 text-left transition-colors ${
+                    className={`group relative w-full rounded-xl border px-3.5 py-3 text-left transition-all ${
                       isSelected
-                        ? "bg-[var(--bg-selected)] shadow-2xs"
-                        : "hover:bg-[var(--bg-elevated)]"
+                        ? "border-[var(--border-subtle)] bg-[var(--bg-note-active)] shadow-xs"
+                        : "border-transparent hover:bg-[var(--bg-elevated)]"
                     }`}
                   >
                     {isSelected && (

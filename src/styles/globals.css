@@ -1,39 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --bg-app: #faf9f7;
-  --bg-sidebar: #f3f1ed;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f6f4ef;
-  --bg-selected: #ece8df;
-  --border-subtle: #e7e2da;
-  --border-strong: #d4cdc2;
-  --text-primary: #1c1b19;
-  --text-secondary: #5c5851;
-  --text-muted: #8b857b;
-  --accent: #b4691e;
-  --accent-hover: #965514;
-  --accent-soft: #f7ede0;
-  --danger: #bf3b3b;
+  /* 3-tier editorial paper hierarchy */
+  --bg-sidebar: #eeebe4;
+  --bg-app: #f7f5f0;
+  --bg-surface: #fffefc;
+  --bg-elevated: #f1ede5;
+  --bg-selected: #e5e0d5;
+  --bg-note-active: #fffefc;
+
+  /* Hairline warm stone borders */
+  --border-subtle: #e5dfd4;
+  --border-strong: #d0c8b9;
+
+  /* Ink typography */
+  --text-primary: #1a1815;
+  --text-secondary: #565149;
+  --text-muted: #8a8377;
+
+  /* Primary interactive surface (deep tactile graphite ink) */
+  --btn-primary-bg: #1f1d19;
+  --btn-primary-hover: #322e28;
+  --btn-primary-text: #fbf9f5;
+
+  /* Signature warm copper-amber accent */
+  --accent: #c46a22;
+  --accent-hover: #a75617;
+  --accent-soft: #f9ecdf;
+
+  /* Botanical sage for saved / synced status */
+  --success: #2d7a56;
+  --success-soft: #e9f5ee;
+
+  /* Muted terracotta-crimson for destructive actions */
+  --danger: #bd3b3b;
   --danger-soft: #fbeeee;
+
+  /* Ambient editorial backdrop glow */
+  --hero-glow: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    rgba(196, 106, 34, 0.09) 0%,
+    rgba(247, 245, 240, 0) 75%
+  );
 }
 
 .dark {
-  --bg-app: #141413;
-  --bg-sidebar: #1a1917;
-  --bg-surface: #161514;
-  --bg-elevated: #22201d;
-  --bg-selected: #2a2722;
-  --border-subtle: #2a2824;
-  --border-strong: #3d3a34;
-  --text-primary: #f2efe9;
-  --text-secondary: #b3aea5;
-  --text-muted: #7f7a71;
-  --accent: #dda15e;
-  --accent-hover: #eab77d;
+  /* 3-tier warm obsidian hierarchy */
+  --bg-sidebar: #131210;
+  --bg-app: #181714;
+  --bg-surface: #1e1c19;
+  --bg-elevated: #262420;
+  --bg-selected: #2d2923;
+  --bg-note-active: #27241f;
+
+  /* Subtle bronze-tinted borders */
+  --border-subtle: #2b2823;
+  --border-strong: #3f3a32;
+
+  /* Warm ivory typography */
+  --text-primary: #f4f0e8;
+  --text-secondary: #b8b2a6;
+  --text-muted: #837d72;
+
+  /* Primary interactive surface (crisp warm ivory in dark mode) */
+  --btn-primary-bg: #f0ebe1;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-text: #181714;
+
+  /* Luminous honey-amber accent */
+  --accent: #e4a353;
+  --accent-hover: #f0b870;
   --accent-soft: #2e2417;
-  --danger: #e46b6b;
-  --danger-soft: #331d1d;
+
+  /* Soft sage for saved / synced status */
+  --success: #64b88b;
+  --success-soft: #172b21;
+
+  /* Soft coral-crimson for destructive actions */
+  --danger: #e67272;
+  --danger-soft: #331c1c;
+
+  /* Ambient editorial backdrop glow */
+  --hero-glow: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    rgba(228, 163, 83, 0.08) 0%,
+    rgba(24, 23, 20, 0) 75%
+  );
 }
 
 * {
@@ -48,6 +100,11 @@ body {
   font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.editorial-backdrop {
+  background-color: var(--bg-app);
+  background-image: var(--hero-glow);
 }
 
 /* Subtle custom scrollbars */
@@ -75,11 +132,11 @@ body {
   min-height: 50vh;
   color: var(--text-primary);
   font-size: 1rem;
-  line-height: 1.72;
+  line-height: 1.74;
 }
 
 .nosso-editor .tiptap p {
-  margin: 0.45rem 0;
+  margin: 0.48rem 0;
 }
 
 .nosso-editor .tiptap h1 {
@@ -87,7 +144,8 @@ body {
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.02em;
-  margin: 1.25rem 0 0.5rem;
+  margin: 1.3rem 0 0.5rem;
+  color: var(--text-primary);
 }
 
 .nosso-editor .tiptap h2 {
@@ -95,14 +153,16 @@ body {
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.015em;
-  margin: 1.1rem 0 0.45rem;
+  margin: 1.15rem 0 0.45rem;
+  color: var(--text-primary);
 }
 
 .nosso-editor .tiptap h3 {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 600;
   line-height: 1.4;
-  margin: 0.9rem 0 0.35rem;
+  margin: 0.95rem 0 0.35rem;
+  color: var(--text-primary);
 }
 
 .nosso-editor .tiptap ul:not([data-type="taskList"]) {
@@ -121,17 +181,21 @@ body {
   margin: 0.25rem 0;
 }
 
+.nosso-editor .tiptap li::marker {
+  color: var(--accent);
+}
+
 .nosso-editor .tiptap ul[data-type="taskList"] {
   list-style: none;
   padding-left: 0;
-  margin: 0.65rem 0;
+  margin: 0.7rem 0;
 }
 
 .nosso-editor .tiptap ul[data-type="taskList"] li {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  margin: 0.35rem 0;
+  margin: 0.38rem 0;
 }
 
 .nosso-editor .tiptap ul[data-type="taskList"] li > label {
@@ -147,12 +211,16 @@ body {
   width: 1.05rem;
   height: 1.05rem;
   border: 1.5px solid var(--border-strong);
-  border-radius: 0.3rem;
+  border-radius: 0.32rem;
   background-color: transparent;
   cursor: pointer;
   display: grid;
   place-content: center;
   transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.nosso-editor .tiptap ul[data-type="taskList"] li > label input[type="checkbox"]:hover {
+  border-color: var(--accent);
 }
 
 .nosso-editor .tiptap ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
@@ -184,8 +252,10 @@ body {
 
 .nosso-editor .tiptap blockquote {
   border-left: 3px solid var(--accent);
-  padding-left: 1rem;
-  margin: 0.85rem 0;
+  background-color: var(--bg-elevated);
+  border-radius: 0 0.65rem 0.65rem 0;
+  padding: 0.65rem 1rem;
+  margin: 0.9rem 0;
   color: var(--text-secondary);
   font-style: italic;
 }
@@ -193,18 +263,20 @@ body {
 .nosso-editor .tiptap hr {
   border: none;
   border-top: 1px solid var(--border-subtle);
-  margin: 1.35rem 0;
+  margin: 1.4rem 0;
 }
 
 .nosso-editor .tiptap a {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .nosso-editor .tiptap a:hover {
   color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
 }
 
 .nosso-editor .tiptap p.is-editor-empty:first-child::before {
