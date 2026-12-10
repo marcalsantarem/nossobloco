@@ -17,6 +17,15 @@ export const metadata: Metadata = {
   description:
     "Bloco de notas privado e compartilhado em tempo real para duas pessoas.",
   applicationName: "Nosso Bloco",
+  icons: {
+    icon: [
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   robots: {
     index: false,
     follow: false,

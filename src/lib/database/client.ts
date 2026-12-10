@@ -16,13 +16,13 @@ export class DatabaseConfigError extends Error {
 export function getDb(): NeonQueryFunction<false, false> {
   if (cachedSql) return cachedSql;
 
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL;
   if (!url || !url.trim()) {
     throw new DatabaseConfigError(
-      "DATABASE_URL não configurada no ambiente do servidor.",
+      "DATABASE_URL (ou NETLIFY_DATABASE_URL) não configurada no ambiente do servidor.",
     );
   }
 
-  cachedSql = neon(url);
+  cachedSql = neon(url.trim());
   return cachedSql;
 }
