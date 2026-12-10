@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
+  Bookmark,
   Check,
   Copy,
   Lock,
@@ -11,19 +13,35 @@ import {
   ShieldAlert,
   Sparkles,
   Sun,
+  Trash2,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { useTheme } from "@/hooks/use-theme";
+import {
+  getSavedSpaces,
+  getServerSavedSpaces,
+  removeSavedSpace,
+  subscribeSavedSpaces,
+  upsertSavedSpace,
+} from "@/lib/storage/saved-spaces";
 import { createSpace } from "@/lib/synchronization/api-client";
+import { formatNoteDate } from "@/lib/utils/format";
 
 export function CreateSpaceCard() {
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const savedSpaces = useSyncExternalStore(
+    subscribeSavedSpaces,
+    getSavedSpaces,
+    getServerSavedSpaces,
+  );
+
   const [name, setName] = useState("Nosso Bloco");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdToken, setCreatedToken] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copiedSavedToken, setCopiedSavedToken] = useState<string | null>(null);
 
   const shareUrl =
     createdToken && typeof window !== "undefined"
@@ -39,6 +57,11 @@ export function CreateSpaceCard() {
 
     try {
       const result = await createSpace(name);
+      upsertSavedSpace({
+        id: result.space.id,
+        token: result.token,
+        name: result.space.name,
+      });
       setCreatedToken(result.token);
     } catch (err) {
       setError(
@@ -58,7 +81,20 @@ export function CreateSpaceCard() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Fallback: ignore if clipboard is unavailable
+      // ignore if clipboard is unavailable
+    }
+  }
+
+  async function handleCopySaved(token: string) {
+    if (typeof window === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/s/${token}`);
+      setCopiedSavedToken(token);
+      setTimeout(() => {
+        setCopiedSavedToken((prev) => (prev === token ? null : prev));
+      }, 2000);
+    } catch {
+      // ignore
     }
   }
 
@@ -87,7 +123,88 @@ export function CreateSpaceCard() {
       </header>
 
       <main className="flex flex-1 items-center justify-center px-5 pb-14 pt-4">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md space-y-4">
+          {/* Saved spaces in this browser */}
+          {!createdToken && savedSpaces.length > 0 && (
+            <section
+              aria-label="Espaços salvos neste navegador"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Bookmark className="h-4 w-4 text-[var(--accent)]" />
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Seus espaços neste navegador
+                  </h2>
+                </div>
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  {savedSpaces.length}
+                </span>
+              </div>
+
+              <ul className="mt-3 space-y-2">
+                {savedSpaces.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 py-2.5 transition-colors hover:border-[var(--border-strong)]"
+                  >
+                    <Link
+                      href={`/s/${item.token}`}
+                      className="min-w-0 flex-1"
+                    >
+                      <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                        {item.name}
+                      </p>
+                      <p className="text-[11px] text-[var(--text-muted)]">
+                        Último acesso: {formatNoteDate(item.lastVisitedAt)}
+                      </p>
+                    </Link>
+
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => void handleCopySaved(item.token)}
+                        title="Copiar link privado"
+                        aria-label={`Copiar link de ${item.name}`}
+                        className="rounded-lg p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+                      >
+                        {copiedSavedToken === item.token ? (
+                          <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => removeSavedSpace(item.token)}
+                        title="Esquecer neste navegador (não exclui o espaço)"
+                        aria-label={`Esquecer ${item.name} neste navegador`}
+                        className="rounded-lg p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+
+                      <Link
+                        href={`/s/${item.token}`}
+                        className="ml-1 inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                      >
+                        <span>Abrir</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-3 text-[11px] text-[var(--text-muted)]">
+                Os links ficam salvos apenas localmente neste navegador para
+                facilitar o retorno.
+              </p>
+            </section>
+          )}
+
+          {/* Create / Created Card */}
           {!createdToken ? (
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-xs sm:p-8">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
@@ -153,7 +270,7 @@ export function CreateSpaceCard() {
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-xs sm:p-8">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
                 <Check className="h-3.5 w-3.5" />
-                <span>Espaço criado</span>
+                <span>Espaço criado e salvo neste navegador</span>
               </div>
 
               <h1 className="mt-4 text-xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -161,8 +278,8 @@ export function CreateSpaceCard() {
               </h1>
 
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Copie e salve este link agora. Por segurança, o servidor não
-                armazena o link original e não poderá recuperá-lo depois.
+                Salvamos este atalho no seu navegador, mas copie e guarde o link
+                para enviar à outra pessoa ou abrir em outros dispositivos.
               </p>
 
               <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-app)] p-3">

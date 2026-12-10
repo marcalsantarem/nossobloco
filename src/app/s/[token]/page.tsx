@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AlertTriangle, Lock } from "lucide-react";
 import { WorkspaceShell } from "@/components/layout/workspace-shell";
+import { RemoveInvalidSavedSpace } from "@/components/layout/remove-invalid-space";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { DatabaseConfigError, getDb } from "@/lib/database/client";
 import {
@@ -77,6 +78,7 @@ export default async function SpacePage({ params }: SpacePageProps) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--bg-app)]">
+      {isInvalidLink && <RemoveInvalidSavedSpace token={token} />}
       <header className="px-6 py-5 sm:px-10">
         <Link href="/">
           <BrandLogo />

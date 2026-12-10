@@ -11,6 +11,7 @@ import {
   type ConflictState,
 } from "@/components/editor/conflict-modal";
 import { useTheme } from "@/hooks/use-theme";
+import { upsertSavedSpace } from "@/lib/storage/saved-spaces";
 import {
   ApiRequestError,
   createFolder,
@@ -119,6 +120,15 @@ export function WorkspaceShell({
   useEffect(() => {
     conflictRef.current = conflict;
   }, [conflict]);
+
+  // Persist current space link locally so the user can easily reopen it if they close the tab
+  useEffect(() => {
+    upsertSavedSpace({
+      id: space.id,
+      token,
+      name: space.name,
+    });
+  }, [space.id, space.name, token]);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -607,6 +617,11 @@ export function WorkspaceShell({
   async function handleRotateLink(): Promise<string> {
     const result = await rotateSpaceLink(token);
     setSpace(result.space);
+    upsertSavedSpace({
+      id: result.space.id,
+      token: result.token,
+      name: result.space.name,
+    });
     showToast("Novo link gerado e copiado! Redirecionando...");
     router.replace(`/s/${result.token}`);
     return result.token;

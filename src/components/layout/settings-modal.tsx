@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Check,
   Copy,
+  ExternalLink,
   Moon,
   RefreshCcw,
   ShieldAlert,
@@ -234,6 +236,17 @@ export function SettingsModal({
               {error}
             </p>
           )}
+
+          <div className="border-t border-[var(--border-subtle)] pt-3">
+            <Link
+              href="/"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span>Ver espaços salvos neste navegador ou criar outro</span>
+            </Link>
+          </div>
         </div>
       </Modal>
 
